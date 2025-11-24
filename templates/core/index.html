@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <!-- Sticky header (hidden initially, shows on scroll) -->
+    <header class="header-sticky" id="stickyHeader">
+        <div class="sticky-content">
+            <div class="sticky-logo-section">
+                <img src="{% static 'images/logo/logo.png' %}" alt="Tomodan Ioan Zeno" class="sticky-logo">
+                <span class="sticky-company-name">{{ company.company_name }}</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main hero header -->
+    <header class="header" id="mainHeader">
+        <div class="logo-section">
+            <img src="{% static 'images/logo/logo.png' %}" alt="Tomodan Ioan Zeno" class="header-logo-img">
+            <h1 class="company-name">{{ company.company_name }}</h1>
+            <h2 class="company-tagline">ARHIVARE</h2>
+        </div>
+    </header>
+
+    <section class="about-section-hero" style="background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('{% static 'images/hero/archive-hero.jpg' %}');">
+        <h2 class="section-title-white">{{ company.about_title }}</h2>
+        <p class="about-text-white">{{ company.about_text }}</p>
+        <div class="authorization-logo">
+            <p class="authorized-label-white">AUTORIZAT DE:</p>
+            <img src="{% static 'images/arhivelenationale_logo/arhivelenationale_logo.png' %}" alt="Arhivele Naționale" class="arhivele-logo">
+        </div>
+    </section>
+
+    <section class="services-section">
+        <h2 class="section-title">Ce servicii oferim?</h2>
+        <div class="services-grid">
+            {% for service in services %}
+            <div class="service-card">
+                <h3 class="service-title">{{ service.title }}</h3>
+                <p class="service-description">{{ service.description }}</p>
+            </div>
+            {% empty %}
+            <p class="no-data">Nu există servicii disponibile momentan.</p>
+            {% endfor %}
+        </div>
+        <div class="seap-notice">
+            <p>{{ company.seap_text }}</p>
+        </div>
+    </section>
+
+    <section class="portfolio-section">
+        <h2 class="section-title">{{ company.portfolio_title }}</h2>
+        <p class="portfolio-subtitle">{{ company.portfolio_subtitle }}</p>
+        <div class="portfolio-grid">
+            {% for project in projects %}
+            <div class="portfolio-item">
+                <div class="image-comparison">
+                    <div class="before-image">
+                        <img src="{{ project.before_image.url }}" alt="Înainte - {{ project.title }}" loading="lazy">
+                        <span class="image-label">Înainte</span>
+                    </div>
+                    <div class="after-image">
+                        <img src="{{ project.after_image.url }}" alt="După - {{ project.title }}" loading="lazy">
+                        <span class="image-label">După</span>
+                    </div>
+                </div>
+                <p class="project-type">{{ project.get_project_type_display }}</p>
+            </div>
+            {% empty %}
+            <p class="no-data">Proiectele vor fi adăugate în curând.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <h2 class="section-title contact-title">{{ company.contact_title }}</h2>
+        <div class="contact-info">
+            <div class="contact-card">
+                <h3>{{ company.company_name }}</h3>
+                <p class="cui">CUI: {{ company.cui }}</p>
+            </div>
+            <div class="contact-card">
+                <h4>E-Mail</h4>
+                <p><a href="mailto:{{ company.email }}">{{ company.email }}</a></p>
+            </div>
+            <div class="contact-card">
+                <h4>Telefon</h4>
+                <p><a href="tel:{{ company.phone }}">{{ company.phone }}</a></p>
+            </div>
+            <div class="contact-card">
+                <h4>Locație</h4>
+                <p>{{ company.location }}</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>{{ company.footer_text }}</p>
+    </footer>
+</div>
+{% endblock %}
